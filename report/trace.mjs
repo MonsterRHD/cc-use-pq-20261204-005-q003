@@ -2,6 +2,7 @@ import { planOf } from '../admission/plans.mjs';
 import { runOf } from '../admission/runs.mjs';
 import { caseOf } from '../observations/cleanup.mjs';
 import { lastFrame } from '../observations/frames.mjs';
+import { borrowLinksForRun } from '../policy/borrow.mjs';
 import { member } from '../policy/roster.mjs';
 import { number, own, shape } from '../policy/values.mjs';
 
@@ -17,9 +18,14 @@ function coreTimeline(state, run) {
     action('reservation', run.created, run.operator, { proof: run.proof, host: run.host }),
   ];
   if (run.started) events.push(action('start', run.started.at, run.started.by, { proof: run.proof }));
-  if (run.cancelled) events.push(action('cancel', run.cancelled.at, null, { reason: run.cancelled.reason }));
+  if (run.cancelled) events.push(action('cancel', run.cancelled.at, null, {
+    reason: run.cancelled.reason, ...(run.cancelled.grant ? { grant: run.cancelled.grant } : {}),
+  }));
   if (run.stopRequested !== null) {
-    events.push(action('stop_requested', run.stopRequested, null, { plan: run.plan }));
+    events.push(action('stop_requested', run.stopRequested, null, {
+      plan: run.plan,
+      ...(run.stopCause ? { cause: run.stopCause.kind, grant: run.stopCause.grant } : {}),
+    }));
   }
   if (run.cleanup) {
     events.push(action('cleanup', run.cleanup.received, run.cleanup.by, {
@@ -39,6 +45,19 @@ function coreTimeline(state, run) {
   if (result) {
     events.push(action('result_reviewed', result.at, result.by, { manifest: result.manifest, result: result.decision }));
     if (result.withdrawal) events.push(action('result_withdrawn', result.withdrawal.at, result.withdrawal.actor, {}));
+  }
+  for (const ref of borrowLinksForRun(state, run)) {
+    const grant = own(state.borrows, ref.grant);
+    if (!grant) continue;
+    events.push(action('borrow_granted', grant.at, grant.by, {
+      grant: grant.id, sourceRun: grant.sourceRun, sourceProject: grant.sourceProject,
+      targetProject: grant.targetProject, purpose: grant.purpose,
+    }));
+    if (grant.withdrawal) {
+      events.push(action('borrow_withdrawn', grant.withdrawal.at, grant.withdrawal.actor, {
+        grant: grant.id, reason: grant.withdrawal.reason,
+      }));
+    }
   }
   return events.sort((a, b) => a.at - b.at);
 }

@@ -7,6 +7,7 @@ import { compatible, runOf } from '../admission/runs.mjs';
 import { caseOf } from '../observations/cleanup.mjs';
 import { deviations, gaps, lastFrame } from '../observations/frames.mjs';
 import { resultView } from '../observations/results.mjs';
+import { borrowList, borrowReport } from '../policy/borrow.mjs';
 import { inputReport } from '../policy/inputs.mjs';
 import { hostOf, member, projectOf } from '../policy/roster.mjs';
 import { code, compare, ensure, minute, number, own, shape, time } from '../policy/values.mjs';
@@ -27,7 +28,12 @@ function display(run, at) {
     id: run.id, plan: run.plan, project: run.project, host: run.host, start: run.start, end: run.end,
     status: status(run, at), through: run.accepted, highest: run.highest, missing: gaps(run),
     exceptions: deviations(run).length, case: run.case,
-    stopped: run.stopRequested, cleared: run.cleanup?.received ?? null,
+    stopped: run.stopRequested, stopCause: run.stopCause ?? null,
+    cancelled: run.cancelled ? {
+      at: run.cancelled.at, reason: run.cancelled.reason,
+      grant: run.cancelled.grant ?? null, by: run.cancelled.by ?? null,
+    } : null,
+    cleared: run.cleanup?.received ?? null,
   };
 }
 
@@ -127,7 +133,8 @@ function preview(state, actor, raw, at) {
 }
 
 const queries = { plan, run, runs, host, observations, case: caseDetail,
-  'input-impact': inputReport, utilization, trace, calendar, "cleanup-queue": cleanupQueue, 'result': resultView, preview };
+  'input-impact': inputReport, utilization, trace, calendar, "cleanup-queue": cleanupQueue, 'result': resultView, preview,
+  borrow: borrowReport, borrows: borrowList };
 
 export function query(state, actor, raw, atText) {
   ensure(state, 'initialize', '资料库尚未登记');

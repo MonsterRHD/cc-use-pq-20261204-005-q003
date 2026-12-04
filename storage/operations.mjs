@@ -5,6 +5,7 @@ import { closeRun, cleanup, openCase, resolveCase } from '../observations/cleanu
 import { observationFile } from '../observations/intake.mjs';
 import { observe } from '../observations/frames.mjs';
 import { reviewResult, withdrawResult } from '../observations/results.mjs';
+import { grantBorrow, withdrawBorrow } from '../policy/borrow.mjs';
 import { releaseInput, stopInput } from '../policy/inputs.mjs';
 import { auditor, register } from '../policy/roster.mjs';
 import { code, ensure, own, shape, time } from '../policy/values.mjs';
@@ -12,6 +13,8 @@ import { code, ensure, own, shape, time } from '../policy/values.mjs';
 const flows = {
   propose: (s, c, raw) => propose(s, c.request, c.actor, raw, c.now),
   reserve: (s, c, raw) => reserve(s, c.request, c.actor, raw, c.now),
+  'grant-borrow': (s, c, raw) => grantBorrow(s, c.request, c.actor, raw, c.now),
+  'withdraw-borrow': (s, c, raw) => withdrawBorrow(s, c.actor, raw, c.now),
   'open-case': (s, c, raw) => openCase(s, c.request, c.actor, raw, c.now),
   'review-result': (s, c, raw) => reviewResult(s, c.request, c.actor, raw, c.now),
   ...Object.fromEntries(Object.entries({
@@ -30,7 +33,7 @@ export function transition(state, { actor, request, at, input }) {
     ensure(input.kind === 'init', 'initialize', '先经全站审计员登记名册');
     const roster = register(input.roster);
     const initial = { roster, now, plans: {}, runs: {}, cases: {}, frozenHosts: {},
-      clearanceReports: {}, inputStops: {}, restorations: {}, results: {} };
+      clearanceReports: {}, inputStops: {}, restorations: {}, results: {}, borrows: {} };
     auditor(initial, actor);
     return { state: initial, result: { status: 'initialized', site: roster.site } };
   }

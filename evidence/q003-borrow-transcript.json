@@ -1,0 +1,694 @@
+{
+  "db": "/workspace/evidence/q003-borrow.sqlite",
+  "at": "2026-12-04T11:50:38.643Z",
+  "checks": {
+    "source_result_complete_allow": {
+      "run": "src-book",
+      "manifest": "686ad0795cf7f6e3bc747e37c91aa27413739e20fbdbfc6c985a3569036fae41",
+      "until": "2026-12-04T02:10:00.000Z"
+    },
+    "grant_g1_active": {
+      "id": "grant-g1",
+      "status": "active",
+      "sourceRun": "src-book",
+      "sourceProject": "studio",
+      "project": "classroom",
+      "purpose": "教学组隔离实验引用研究室已复核摘要（q003）",
+      "handles": [
+        "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+      ]
+    },
+    "activations_before_withdrawal": {
+      "live": {
+        "id": "class-live",
+        "host": "small",
+        "start": "2026-12-04T01:18:00.000Z"
+      },
+      "future": {
+        "id": "class-future",
+        "host": "large",
+        "start": "2026-12-04T01:23:00.000Z",
+        "started": false
+      },
+      "other": {
+        "id": "class-other",
+        "host": "public",
+        "start": "2026-12-04T01:21:00.000Z"
+      }
+    },
+    "withdraw_g1_cascade": {
+      "id": "grant-g1",
+      "status": "withdrawn",
+      "cancelled": [
+        "class-future"
+      ],
+      "draining": [
+        "class-live"
+      ]
+    },
+    "old_permit_blocked_after_withdraw": [
+      "start class-future -> start_unavailable",
+      "new reserve under G1 -> borrow_withdrawn"
+    ],
+    "unrelated_task_continues": {
+      "run": "class-other",
+      "outcome": "complete"
+    },
+    "started_borrowed_run_settled_stopped": {
+      "run": "class-live",
+      "outcome": "stopped",
+      "artifacts": []
+    },
+    "state_and_audit_after_winddown": {
+      "verify": "consistent",
+      "audit": "verified",
+      "through": 26
+    },
+    "grant_g2_reissued": {
+      "id": "grant-g2",
+      "status": "active",
+      "sourceRun": "src-book",
+      "sourceProject": "studio",
+      "project": "classroom",
+      "purpose": "教学组隔离实验引用研究室已复核摘要（q003）",
+      "handles": [
+        "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+      ]
+    },
+    "regrant_run_completes": {
+      "grant": "grant-g2",
+      "run": "new-run-book",
+      "outcome": "complete"
+    },
+    "final_state_and_audit": {
+      "verify": "consistent",
+      "audit": "verified",
+      "through": 35,
+      "borrows": 2
+    }
+  },
+  "snapshots": {
+    "borrow_g1_at_withdraw": {
+      "grant": {
+        "at": 1796346720000,
+        "by": "review",
+        "id": "grant-g1",
+        "note": "q003 跨项目结果借用授权 G1",
+        "purpose": "教学组隔离实验引用研究室已复核摘要（q003）",
+        "result": {
+          "decisionBy": "review",
+          "handles": [
+            {
+              "bytes": 160,
+              "digest": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+              "id": "summary"
+            }
+          ],
+          "manifest": "686ad0795cf7f6e3bc747e37c91aa27413739e20fbdbfc6c985a3569036fae41",
+          "review": "src-review",
+          "until": 1796350200000
+        },
+        "sourceProject": "studio",
+        "sourceRun": "src-book",
+        "status": "withdrawn",
+        "targetProject": "classroom",
+        "withdrawal": {
+          "actor": "review",
+          "at": 1796347320000,
+          "reason": "上游复核认为引用范围需重新核定，撤回本借用许可"
+        }
+      },
+      "runs": [
+        {
+          "id": "class-future",
+          "project": "classroom",
+          "host": "large",
+          "phase": "cancelled",
+          "startedAt": null,
+          "stopRequested": null,
+          "stopCause": null,
+          "cancelled": {
+            "at": 1796347320000,
+            "reason": "borrow_withdrawn",
+            "grant": "grant-g1",
+            "by": "review"
+          },
+          "cleanup": null,
+          "closed": null,
+          "acceptedObservations": 0,
+          "exit": null
+        },
+        {
+          "id": "class-live",
+          "project": "classroom",
+          "host": "small",
+          "phase": "stop_requested",
+          "startedAt": 1796347080000,
+          "stopRequested": 1796347320000,
+          "stopCause": {
+            "actor": "review",
+            "at": 1796347320000,
+            "grant": "grant-g1",
+            "kind": "borrow_withdrawn",
+            "reason": "上游复核认为引用范围需重新核定，撤回本借用许可"
+          },
+          "cancelled": null,
+          "cleanup": null,
+          "closed": null,
+          "acceptedObservations": 0,
+          "exit": null
+        }
+      ]
+    },
+    "borrow_g1_final": {
+      "grant": {
+        "at": 1796346720000,
+        "by": "review",
+        "id": "grant-g1",
+        "note": "q003 跨项目结果借用授权 G1",
+        "purpose": "教学组隔离实验引用研究室已复核摘要（q003）",
+        "result": {
+          "decisionBy": "review",
+          "handles": [
+            {
+              "bytes": 160,
+              "digest": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+              "id": "summary"
+            }
+          ],
+          "manifest": "686ad0795cf7f6e3bc747e37c91aa27413739e20fbdbfc6c985a3569036fae41",
+          "review": "src-review",
+          "until": 1796350200000
+        },
+        "sourceProject": "studio",
+        "sourceRun": "src-book",
+        "status": "withdrawn",
+        "targetProject": "classroom",
+        "withdrawal": {
+          "actor": "review",
+          "at": 1796347320000,
+          "reason": "上游复核认为引用范围需重新核定，撤回本借用许可"
+        }
+      },
+      "runs": [
+        {
+          "id": "class-future",
+          "project": "classroom",
+          "host": "large",
+          "phase": "cancelled",
+          "startedAt": null,
+          "stopRequested": null,
+          "stopCause": null,
+          "cancelled": {
+            "at": 1796347320000,
+            "reason": "borrow_withdrawn",
+            "grant": "grant-g1",
+            "by": "review"
+          },
+          "cleanup": null,
+          "closed": null,
+          "acceptedObservations": 0,
+          "exit": null
+        },
+        {
+          "id": "class-live",
+          "project": "classroom",
+          "host": "small",
+          "phase": "closed",
+          "startedAt": 1796347080000,
+          "stopRequested": 1796347320000,
+          "stopCause": {
+            "actor": "review",
+            "at": 1796347320000,
+            "grant": "grant-g1",
+            "kind": "borrow_withdrawn",
+            "reason": "上游复核认为引用范围需重新核定，撤回本借用许可"
+          },
+          "cancelled": null,
+          "cleanup": {
+            "at": 1796347740000,
+            "by": "keeper",
+            "exit": "1aaa9fd25f49cfc203ffa6ab0298c2ecdcf36a64ba3ab5a07619c2b2ec55e077"
+          },
+          "closed": {
+            "at": 1796347800000,
+            "by": "review",
+            "outcome": "stopped"
+          },
+          "acceptedObservations": 1,
+          "exit": {
+            "evidence": "1aaa9fd25f49cfc203ffa6ab0298c2ecdcf36a64ba3ab5a07619c2b2ec55e077",
+            "at": 1796347440000,
+            "actor": "observer",
+            "artifacts": [
+              {
+                "bytes": 96,
+                "digest": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+                "id": "teaching-note"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "run_live": {
+      "id": "class-live",
+      "plan": "class-p1-propose",
+      "project": "classroom",
+      "host": "small",
+      "start": 1796347080000,
+      "end": 1796347800000,
+      "status": "stopped",
+      "through": 1,
+      "highest": 1,
+      "missing": [],
+      "exceptions": 0,
+      "case": null,
+      "stopped": 1796347320000,
+      "stopCause": {
+        "actor": "review",
+        "at": 1796347320000,
+        "grant": "grant-g1",
+        "kind": "borrow_withdrawn",
+        "reason": "上游复核认为引用范围需重新核定，撤回本借用许可"
+      },
+      "cancelled": null,
+      "cleared": 1796347740000,
+      "operator": "desk",
+      "proof": "751527d61e6989f89c8eb60693778c2080ca9980ef19b3952a9761cee49ee64c",
+      "cleanup": {
+        "at": 1796347740000,
+        "by": "keeper",
+        "decision": "complete",
+        "exit": "1aaa9fd25f49cfc203ffa6ab0298c2ecdcf36a64ba3ab5a07619c2b2ec55e077",
+        "note": "按停止规定完成擦除与清理",
+        "received": 1796347740000
+      },
+      "closed": {
+        "at": 1796347800000,
+        "by": "review",
+        "outcome": "stopped",
+        "exit": "1aaa9fd25f49cfc203ffa6ab0298c2ecdcf36a64ba3ab5a07619c2b2ec55e077"
+      }
+    },
+    "run_future": {
+      "id": "class-future",
+      "plan": "class-p1-propose",
+      "project": "classroom",
+      "host": "large",
+      "start": 1796347380000,
+      "end": 1796348100000,
+      "status": "cancelled",
+      "through": 0,
+      "highest": 0,
+      "missing": [],
+      "exceptions": 0,
+      "case": null,
+      "stopped": null,
+      "stopCause": null,
+      "cancelled": {
+        "at": 1796347320000,
+        "reason": "borrow_withdrawn",
+        "grant": "grant-g1",
+        "by": "review"
+      },
+      "cleared": null,
+      "operator": "desk",
+      "proof": "d7424d2989c5403f51bb2b49e27f69a29d73e87b734c7b7441e77d06fb609266",
+      "cleanup": null,
+      "closed": null
+    },
+    "classroom_runs": {
+      "project": "classroom",
+      "counts": {
+        "cancelled": 1,
+        "stopped": 1,
+        "complete": 1
+      },
+      "items": [
+        {
+          "id": "class-future",
+          "plan": "class-p1-propose",
+          "project": "classroom",
+          "host": "large",
+          "start": 1796347380000,
+          "end": 1796348100000,
+          "status": "cancelled",
+          "through": 0,
+          "highest": 0,
+          "missing": [],
+          "exceptions": 0,
+          "case": null,
+          "stopped": null,
+          "stopCause": null,
+          "cancelled": {
+            "at": 1796347320000,
+            "reason": "borrow_withdrawn",
+            "grant": "grant-g1",
+            "by": "review"
+          },
+          "cleared": null
+        },
+        {
+          "id": "class-live",
+          "plan": "class-p1-propose",
+          "project": "classroom",
+          "host": "small",
+          "start": 1796347080000,
+          "end": 1796347800000,
+          "status": "stopped",
+          "through": 1,
+          "highest": 1,
+          "missing": [],
+          "exceptions": 0,
+          "case": null,
+          "stopped": 1796347320000,
+          "stopCause": {
+            "actor": "review",
+            "at": 1796347320000,
+            "grant": "grant-g1",
+            "kind": "borrow_withdrawn",
+            "reason": "上游复核认为引用范围需重新核定，撤回本借用许可"
+          },
+          "cancelled": null,
+          "cleared": 1796347740000
+        },
+        {
+          "id": "class-other",
+          "plan": "other-plan",
+          "project": "classroom",
+          "host": "public",
+          "start": 1796347260000,
+          "end": 1796347860000,
+          "status": "complete",
+          "through": 1,
+          "highest": 1,
+          "missing": [],
+          "exceptions": 0,
+          "case": null,
+          "stopped": null,
+          "stopCause": null,
+          "cancelled": null,
+          "cleared": 1796347560000
+        }
+      ],
+      "next": null
+    },
+    "live_observations": {
+      "run": "class-live",
+      "applied": 1,
+      "missing": [],
+      "items": [
+        {
+          "sequence": 1,
+          "evidence": "1aaa9fd25f49cfc203ffa6ab0298c2ecdcf36a64ba3ab5a07619c2b2ec55e077",
+          "at": 1796347440000,
+          "acceptedAt": 1796347680000,
+          "actor": "observer",
+          "event": "exit",
+          "verdict": {
+            "missing": [],
+            "reasons": [],
+            "unexpected": []
+          },
+          "artifacts": 1
+        }
+      ],
+      "next": null
+    },
+    "live_trace": {
+      "run": "class-live",
+      "timeline": [
+        {
+          "kind": "borrow_granted",
+          "at": 1796346720000,
+          "actor": "review",
+          "grant": "grant-g1",
+          "sourceRun": "src-book",
+          "sourceProject": "studio",
+          "targetProject": "classroom",
+          "purpose": "教学组隔离实验引用研究室已复核摘要（q003）"
+        },
+        {
+          "kind": "proposal",
+          "at": 1796346900000,
+          "actor": "teacher",
+          "proof": "c16bea07839bcb95312578fc06ac7b5861a5eea3f261d55e1abe26106042f9e1"
+        },
+        {
+          "kind": "approval",
+          "at": 1796346960000,
+          "actor": "review",
+          "until": 1796351400000,
+          "proof": "c16bea07839bcb95312578fc06ac7b5861a5eea3f261d55e1abe26106042f9e1"
+        },
+        {
+          "kind": "reservation",
+          "at": 1796347020000,
+          "actor": "desk",
+          "proof": "751527d61e6989f89c8eb60693778c2080ca9980ef19b3952a9761cee49ee64c",
+          "host": "small"
+        },
+        {
+          "kind": "start",
+          "at": 1796347080000,
+          "actor": "desk",
+          "proof": "751527d61e6989f89c8eb60693778c2080ca9980ef19b3952a9761cee49ee64c"
+        },
+        {
+          "kind": "stop_requested",
+          "at": 1796347320000,
+          "actor": null,
+          "plan": "class-p1-propose",
+          "cause": "borrow_withdrawn",
+          "grant": "grant-g1"
+        },
+        {
+          "kind": "borrow_withdrawn",
+          "at": 1796347320000,
+          "actor": "review",
+          "grant": "grant-g1",
+          "reason": "上游复核认为引用范围需重新核定，撤回本借用许可"
+        },
+        {
+          "kind": "cleanup",
+          "at": 1796347740000,
+          "actor": "keeper",
+          "observed": 1796347740000,
+          "exit": "1aaa9fd25f49cfc203ffa6ab0298c2ecdcf36a64ba3ab5a07619c2b2ec55e077"
+        },
+        {
+          "kind": "closed",
+          "at": 1796347800000,
+          "actor": "review",
+          "outcome": "stopped",
+          "exit": "1aaa9fd25f49cfc203ffa6ab0298c2ecdcf36a64ba3ab5a07619c2b2ec55e077"
+        }
+      ],
+      "observations": [
+        {
+          "sequence": 1,
+          "received": 1796347680000,
+          "at": 1796347440000,
+          "evidence": "1aaa9fd25f49cfc203ffa6ab0298c2ecdcf36a64ba3ab5a07619c2b2ec55e077",
+          "verdict": {
+            "missing": [],
+            "reasons": [],
+            "unexpected": []
+          },
+          "actor": "observer",
+          "event": "exit"
+        }
+      ],
+      "omitted": 0,
+      "verifiedExit": "1aaa9fd25f49cfc203ffa6ab0298c2ecdcf36a64ba3ab5a07619c2b2ec55e077"
+    },
+    "borrows_classroom": {
+      "project": "classroom",
+      "grants": [
+        {
+          "id": "grant-g1",
+          "sourceRun": "src-book",
+          "sourceProject": "studio",
+          "targetProject": "classroom",
+          "purpose": "教学组隔离实验引用研究室已复核摘要（q003）",
+          "status": "withdrawn",
+          "at": 1796346720000,
+          "by": "review",
+          "withdrawal": {
+            "actor": "review",
+            "at": 1796347320000,
+            "reason": "上游复核认为引用范围需重新核定，撤回本借用许可"
+          }
+        },
+        {
+          "id": "grant-g2",
+          "sourceRun": "src-book",
+          "sourceProject": "studio",
+          "targetProject": "classroom",
+          "purpose": "教学组隔离实验引用研究室已复核摘要（q003）",
+          "status": "active",
+          "at": 1796347920000,
+          "by": "review",
+          "withdrawal": null
+        }
+      ]
+    },
+    "borrow_g2_final": {
+      "grant": {
+        "at": 1796347920000,
+        "by": "review",
+        "id": "grant-g2",
+        "note": "重新获准后另行出具的借用许可 G2",
+        "purpose": "教学组隔离实验引用研究室已复核摘要（q003）",
+        "result": {
+          "decisionBy": "review",
+          "handles": [
+            {
+              "bytes": 160,
+              "digest": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+              "id": "summary"
+            }
+          ],
+          "manifest": "686ad0795cf7f6e3bc747e37c91aa27413739e20fbdbfc6c985a3569036fae41",
+          "review": "src-review",
+          "until": 1796350200000
+        },
+        "sourceProject": "studio",
+        "sourceRun": "src-book",
+        "status": "active",
+        "targetProject": "classroom",
+        "withdrawal": null
+      },
+      "runs": [
+        {
+          "id": "new-run-book",
+          "project": "classroom",
+          "host": "small",
+          "phase": "closed",
+          "startedAt": 1796348280000,
+          "stopRequested": null,
+          "stopCause": null,
+          "cancelled": null,
+          "cleanup": {
+            "at": 1796348460000,
+            "by": "keeper",
+            "exit": "f40867063e4313b589f8d5f9d675d5c8b6346bbc28a5f3fe4ccb5a35a4322dea"
+          },
+          "closed": {
+            "at": 1796348520000,
+            "by": "review",
+            "outcome": "complete"
+          },
+          "acceptedObservations": 1,
+          "exit": {
+            "evidence": "f40867063e4313b589f8d5f9d675d5c8b6346bbc28a5f3fe4ccb5a35a4322dea",
+            "at": 1796348400000,
+            "actor": "observer",
+            "artifacts": [
+              {
+                "bytes": 96,
+                "digest": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+                "id": "teaching-note"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "classroom_runs_final": {
+      "project": "classroom",
+      "counts": {
+        "cancelled": 1,
+        "stopped": 1,
+        "complete": 2
+      },
+      "items": [
+        {
+          "id": "class-future",
+          "plan": "class-p1-propose",
+          "project": "classroom",
+          "host": "large",
+          "start": 1796347380000,
+          "end": 1796348100000,
+          "status": "cancelled",
+          "through": 0,
+          "highest": 0,
+          "missing": [],
+          "exceptions": 0,
+          "case": null,
+          "stopped": null,
+          "stopCause": null,
+          "cancelled": {
+            "at": 1796347320000,
+            "reason": "borrow_withdrawn",
+            "grant": "grant-g1",
+            "by": "review"
+          },
+          "cleared": null
+        },
+        {
+          "id": "class-live",
+          "plan": "class-p1-propose",
+          "project": "classroom",
+          "host": "small",
+          "start": 1796347080000,
+          "end": 1796347800000,
+          "status": "stopped",
+          "through": 1,
+          "highest": 1,
+          "missing": [],
+          "exceptions": 0,
+          "case": null,
+          "stopped": 1796347320000,
+          "stopCause": {
+            "actor": "review",
+            "at": 1796347320000,
+            "grant": "grant-g1",
+            "kind": "borrow_withdrawn",
+            "reason": "上游复核认为引用范围需重新核定，撤回本借用许可"
+          },
+          "cancelled": null,
+          "cleared": 1796347740000
+        },
+        {
+          "id": "class-other",
+          "plan": "other-plan",
+          "project": "classroom",
+          "host": "public",
+          "start": 1796347260000,
+          "end": 1796347860000,
+          "status": "complete",
+          "through": 1,
+          "highest": 1,
+          "missing": [],
+          "exceptions": 0,
+          "case": null,
+          "stopped": null,
+          "stopCause": null,
+          "cancelled": null,
+          "cleared": 1796347560000
+        },
+        {
+          "id": "new-run-book",
+          "plan": "new-p1-propose",
+          "project": "classroom",
+          "host": "small",
+          "start": 1796348280000,
+          "end": 1796349000000,
+          "status": "complete",
+          "through": 1,
+          "highest": 1,
+          "missing": [],
+          "exceptions": 0,
+          "case": null,
+          "stopped": null,
+          "stopCause": null,
+          "cancelled": null,
+          "cleared": 1796348460000
+        }
+      ],
+      "next": null
+    }
+  }
+}

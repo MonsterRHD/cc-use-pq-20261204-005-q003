@@ -4,18 +4,23 @@ import { boolean, choose, code, digest, ensure, hash, list, number, shape, text 
 const rejectedMounts = new Set(['devices', 'runtime', 'system']);
 
 function source(raw) {
-  shape(raw, ['id', 'digest', 'class', 'readOnly']);
+  shape(raw, ['id', 'digest', 'class', 'readOnly'], ['borrow']);
   const id = code(raw.id, '输入卷');
   ensure(!rejectedMounts.has(id), 'reserved_volume', '输入卷代号保留给平台');
   const readOnly = boolean(raw.readOnly, '输入卷只读');
   ensure(readOnly, 'writable_source', '共享输入必须为只读');
-  return {
+  const entry = {
     id, digest: digest(raw.digest), class: choose(raw.class, ['public', 'controlled'], '输入分级'), readOnly,
   };
+  // 跨项目借用的摘要输入必须显式引用上游出具的借用许可代号。
+  if (raw.borrow !== undefined) entry.borrow = code(raw.borrow, '借用许可代号');
+  return entry;
 }
 
 export function manifest(raw) {
-  shape(raw, ['project', 'title', 'image', 'workingSet', 'minutes', 'inputs', 'resultClass', 'outputs']);
+  shape(raw, ['project', 'title', 'image', 'workingSet', 'minutes', 'inputs', 'resultClass', 'outputs'],
+    ['purpose']);
+  const purpose = raw.purpose === undefined ? null : text(raw.purpose, '工作区用途', 120);
   return {
     project: code(raw.project), title: text(raw.title, '问题名称', 160), image: digest(raw.image),
     workingSet: capacity(raw.workingSet),
@@ -23,6 +28,7 @@ export function manifest(raw) {
     inputs: list(raw.inputs, 0, 40, source, (x) => x.id).sort((a, b) => a.id.localeCompare(b.id, 'en')),
     resultClass: choose(raw.resultClass, ['sealed', 'summary'], '结果形式'),
     outputs: list(raw.outputs, 1, 30, code, (x) => x).sort(),
+    purpose,
   };
 }
 

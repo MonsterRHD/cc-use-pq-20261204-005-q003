@@ -1,4 +1,5 @@
 import { requireInputAccess } from '../policy/inputs.mjs';
+import { requireBorrowAccess } from '../policy/borrow.mjs';
 import { operationalProfile, verifyProfile } from '../policy/manifest.mjs';
 import { hostOf, member } from '../policy/roster.mjs';
 import { code, ensure, hash, hour, minute, own, shape, text, time } from '../policy/values.mjs';
@@ -13,6 +14,7 @@ export function runOf(state, raw) {
 
 export function compatible(state, task, host) {
   requireInputAccess(state, task);
+  requireBorrowAccess(state, task);
   const data = task.manifest;
   ensure(host.images.includes(data.image) && !own(state.frozenHosts, host.id),
     'host_policy', '主机已限制或未登记批准镜像');
